@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fatima Zahra — A little universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora&display=swap" rel="stylesheet">
+<style>
+:root{--g:#e8c37a;--w:#fbf3e4;color-scheme:dark}*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#12235c,#060b22 75%) fixed;color:var(--w);font:17px/1.8 Lora,serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.big{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.25}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+section{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 20px;text-align:center;animation:in 1.4s both}
+[hidden]{display:none!important}@keyframes in{from{opacity:0;transform:scale(1.03)}}
+button{font:italic 21px 'Cormorant Garamond',serif;color:var(--w);background:#0a1440cc;border:1px solid var(--g);border-radius:40px;padding:11px 30px;cursor:pointer;box-shadow:0 0 18px #e8c37a55;transition:box-shadow .5s}
+button:hover,button:focus-visible{box-shadow:0 0 34px #e8c37acc}
+#open{background:url(background.png) center/cover}
+h1{font-size:clamp(46px,9vw,92px);text-shadow:0 0 26px #e8c37a}
+#open>*{animation:rise 1.6s both}#open p{animation-delay:.9s;text-shadow:0 0 12px #000}#open button{animation-delay:1.6s}@keyframes rise{from{opacity:0;translate:0 14px}}
+#open img{display:none}
+@media(max-aspect-ratio:1/1){#open{background:none}#open img{display:block;width:100vw;animation:none;-webkit-mask:linear-gradient(transparent,#000 8% 92%,transparent);mask:linear-gradient(transparent,#000 8% 92%,transparent)}}
+h2{font-size:clamp(30px,5vw,48px)}
+#map{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;width:100%;max-width:420px}
+.star{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font:italic 20px 'Cormorant Garamond',serif;transition:transform 2.6s ease-in-out,opacity 2.6s}
+.star:last-child{grid-column:span 2}
+.star i{position:relative;width:min(36vw,150px);aspect-ratio:1;border-radius:50%;border:2px solid var(--g);padding:5px;box-shadow:0 0 22px #e8c37a66;animation:float 6s ease-in-out infinite;transition:box-shadow .5s}
+.star:hover i,.star:focus-visible i,.star.seen i{box-shadow:0 0 44px #e8c37a}.star i::after{content:'✦';position:absolute;top:-6px;right:8px;color:#fff3c4;font-style:normal;text-shadow:0 0 12px var(--g)}
+.star img{width:100%;height:100%;border-radius:50%;object-fit:cover}@keyframes float{50%{translate:0 -9px}}
+@media(min-width:800px){#map{display:block;position:relative;max-width:900px;height:470px}.star{position:absolute}.star:nth-child(1){left:3%;top:70px}.star:nth-child(2){left:23%;top:260px}.star:nth-child(3){left:41%;top:10px}.star:nth-child(4){left:61%;top:250px}.star:nth-child(5){left:79%;top:60px}}
+#page{flex-direction:row;flex-wrap:wrap;gap:44px}
+#photo{max-width:min(440px,100%);max-height:72vh;border:1px solid var(--g);padding:9px;box-shadow:0 0 60px #e8c37a44;border-radius:6px}
+#words{max-width:460px;display:flex;flex-direction:column;gap:14px;align-items:center}
+#msg p,#text p{animation:rise 1.5s both}
+#text{max-width:660px;text-align:left;padding:34px 24px;border:1px solid #e8c37a88;border-radius:8px;background:#08102fd9;box-shadow:0 0 50px #e8c37a22;display:flex;flex-direction:column;gap:20px}
+#end{all:unset;cursor:pointer;font-size:46px;color:var(--g);text-shadow:0 0 24px var(--g);animation:float 4s infinite}
+#mute{position:fixed;z-index:5;top:calc(10px + env(safe-area-inset-top));right:10px;padding:3px 13px}
+#heartui{position:fixed;inset:auto 0 8vh;z-index:4;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 20px;text-align:center;font-size:19px;animation:rise 2s both}
+#face{width:min(94vw,520px)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+#open #hero{animation:none}#hero h1{animation:rise 1.6s both}
+@media(max-aspect-ratio:1/1){#hero{position:relative}#hero img{display:block}#hero h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(34px,10vw,92px)}}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+#words{animation:rise 1.5s 4.6s both;max-width:600px;text-shadow:0 1px 6px #000,0 0 14px #000}
+#read{display:flex;flex-direction:column;width:min(80vw,280px);padding:22px;border-radius:14px;border-width:2px;background:linear-gradient(150deg,#1a2a6c,#3a1740)}#read b{font:500 40px 'Cormorant Garamond',serif;color:var(--g)}#read small{font-size:15px}
+#letter{background:linear-gradient(#060b22b8,#060b22d9),url(background.png) center/cover}
+</style></head><body><canvas id="sky"></canvas><button id="mute" hidden aria-label="Mute music">🔊</button>
+<canvas id="bg" hidden></canvas>
+<section id="open"><div id="hero"><img src="background.png" alt=""><h1>Fatima Zahra</h1></div><p>A little universe, made just for you.</p><button id="enter">Enter My Universe</button></section>
+<section id="stars" hidden><h2>Welcome to my universe, Fatima Zahra.</h2><p>Every star holds a little piece of what I see in you.</p><div id="map"></div><p id="done" class="big" hidden>You've discovered every little star...</p></section>
+<section id="page" hidden><div id="words"><h2 id="title"></h2><div id="msg"></div><button id="back">Back to the Stars</button></div></section>
+<section id="heart" hidden></section><div id="heartui" hidden><p class="big">There is something I've been wanting to tell you...</p><button id="read"><b>For you</b><small>♥ open me ♥</small></button></div>
+<section id="letter" hidden><div id="text"></div><button id="end" aria-label="One more surprise">♥</button></section>
+<section id="last" hidden><canvas id="face"></canvas></section>
+<script>
+const S=[
+['eyes','Your Eyes...',`I don't know what makes your eyes so special.
+
+Maybe it's their beautiful hazel color, sometimes turning into a deep green, or the way they remind me of a deer's eyes, yet sometimes carry the sharpness of an eagle's.
+
+But none of that truly explains it.
+
+There's just something about looking into your eyes that makes me forget everything around me.
+
+And every time I do, I find myself wondering how something so beautiful can even exist.`,'50% 50%'],
+['smile','Your Smile...',`Your smile has a way of making ordinary moments feel special.
+
+I don't think you realize how beautiful it is, or how easily it can change the atmosphere around you.
+
+And your lips... they almost look as if someone carefully drew them.
+
+I could never get tired of seeing you smile.`,'50% 50%'],
+['laugh','Your Laugh...',`Your laugh might not be the sweetest or the softest sound in the world, but it has something that makes it unmistakably yours.
+
+I love how distinctive it is.
+
+It's one of those little things I could recognize anywhere.
+
+And honestly, I wouldn't change a thing about it.`,'45% 40%'],
+['mind','Your Mind...',`One of the things I love most about you is the way your mind works.
+
+Sometimes, talking to you feels like talking to a reflection of myself.
+
+We share the same kind of humor, similar ways of thinking, and even the way we treat people.
+
+I love your spontaneity, your playful side, and those quiet moments when you become calm and gentle.
+
+Being understood without having to explain everything is a beautiful feeling.`,'55% 30%'],
+['littleThings','Your Little Things...',`Sometimes, it's the smallest things that make someone unforgettable.
+
+The way you suddenly hold on to me whenever a dog passes by, even the tiniest one. 😂
+
+That funny little sound you make when something surprises you.
+
+Your famous 'الخرا هدا'. 😂
+
+The way you speak, your spontaneous reactions, and all those little habits that probably seem ordinary to you.
+
+I notice them.
+
+And somehow, they have become some of my favorite things.`,'50% 0%']];
+const LETTER=new TextDecoder().decode(Uint8Array.from(atob("SSBkb24ndCB0aGluayB3b3JkcyB3aWxsIGV2ZXIgYmUgZW5vdWdoIHRvIGRlc2NyaWJlIHlvdSwgYnV0IEknbGwgdHJ5LgoKWW91ciBiZWF1dHkgaXMgc29tZXRoaW5nIG15IG1pbmQgc3RydWdnbGVzIHRvIHB1dCBpbnRvIHdvcmRzLiBZb3VyIHNvZnQgYmxhY2sgaGFpciwgeW91ciBoYXplbCBleWVzIHRoYXQgc29tZXRpbWVzIGxvb2sgZGVlcCBncmVlbiwgc29tZXRpbWVzIGxpa2UgdGhlIGV5ZXMgb2YgYSBkZWVyLCBhbmQgc29tZXRpbWVzIGxpa2UgdGhvc2Ugb2YgYW4gZWFnbGUuIEV2ZXJ5IHRpbWUgSSBsb29rIGludG8geW91ciBleWVzLCBJIGFsbW9zdCBjYW4ndCBiZWxpZXZlIHdoYXQgSSdtIHNlZWluZy4gWW91ciBzbWlsZSwgeW91ciBiZWF1dGlmdWxseSBkcmF3biBsaXBzLCB5b3VyIGxhdWdoLCBhbmQgZXZlbiB0aGUgc21hbGxlc3QgZGV0YWlscyBvZiB5b3VyIGZhY2UuLi4gSSBub3RpY2UgdGhlbSBhbGwuIEhvbmVzdGx5LCBteSBtaW5kIHNpbXBseSBmYWlscyB0byBkZXNjcmliZSB5b3VyIGJlYXV0eS4KCkJ1dCBpdCdzIG5vdCBqdXN0IHlvdXIgYXBwZWFyYW5jZSB0aGF0IG1ha2VzIG1lIGZhbGwgZm9yIHlvdS4gSXQncyB5b3VyIG1pbmQsIHlvdXIgc3BvbnRhbmVvdXMgcGVyc29uYWxpdHksIHlvdXIgc2Vuc2Ugb2YgaHVtb3IsIGFuZCB0aGUgd2F5IHlvdSBzb21ldGltZXMgZmVlbCBsaWtlIGEgcmVmbGVjdGlvbiBvZiBteXNlbGYuIEkgbG92ZSB5b3VyIHBsYXlmdWwgc2lkZSwgYnV0IGFsc28geW91ciBxdWlldCBhbmQgZ2VudGxlIG1vbWVudHMuCgpJIGxvdmUgdGhlIGxpdHRsZSB0aGluZ3MgdG9vLCBsaWtlIHRoZSB3YXkgeW91IGhvbGQgb24gdG8gbWUgd2hlbmV2ZXIgYSBkb2cgcGFzc2VzIGJ5LCBldmVuIHRoZSB0aW5pZXN0IG9uZSDwn5iCLCBvciB0aGF0IGZ1bm55IHNvdW5kIHlvdSBtYWtlIHdoZW4gc29tZXRoaW5nIHN1cnByaXNlcyB5b3UuIEFuZCBvZiBjb3Vyc2UsIHlvdXIgZmFtb3VzICLYp9mE2K7YsdinINmH2K/YpyIg8J+Ygi4gQW5kIGxldCdzIG5vdCBmb3JnZXQgdGhhdCBvbmUgdGltZSBJIGFjY2lkZW50YWxseSB0b3VjaGVkIHlvdSBpbiBhIGNlcnRhaW4gcGxhY2UuLi4geW91IGtub3cgZXhhY3RseSB3aGF0IEkgbWVhbiDwn5iCLgoKSSBsb3ZlIHlvdXIgdm9pY2UsIHlvdXIgbGF1Z2gsIGFuZCB0aGUgd2F5IGV2ZW4gdGhlIHNpbXBsZXN0IG1vbWVudHMgYmVjb21lIHNwZWNpYWwgd2hlbiB5b3UncmUgYXJvdW5kLiBJIHdpc2ggeW91IGNvdWxkIHNlZSB5b3Vyc2VsZiB0aHJvdWdoIG15IGV5ZXMsIGp1c3Qgb25jZSwgc28geW91IGNvdWxkIHVuZGVyc3RhbmQgaG93IGJlYXV0aWZ1bCBhbmQgcHJlY2lvdXMgeW91IGFyZSB0byBtZS4KCkknbSBub3QganVzdCBhZnJhaWQgb2YgbG9zaW5nIHNvbWVvbmUgSSBsb3ZlOyBJJ20gYWZyYWlkIG9mIGxvc2luZyBzb21lb25lIHdobyBmZWVscyBsaWtlIGEgcGFydCBvZiBtZS4KCkV2ZXJ5IGRheSwgZXZlcnkgaG91ciwgZXZlcnkgbW9tZW50IOKAlCBteSBoZWFydCBrZWVwcyBjaG9vc2luZyB5b3UuIEFuZCBJIHdpbGwgYWx3YXlzIGxvdmUgeW91Lg=="),c=>c.charCodeAt(0)));
+const $=i=>document.getElementById(i),seen=new Set;
+const show=id=>{for(const s of document.querySelectorAll('section'))s.hidden=s.id!=id;$('bg').hidden=id!='page';scrollTo(0,0)};
+const paras=(el,t,d)=>el.innerHTML=t.split('\n\n').map((p,i)=>`<p dir="ltr" style="animation-delay:${(el.id=='msg'?5:.6)+i*d}s">${p}</p>`).join('');
+S.forEach(([k,t,m,pos],i)=>{const b=document.createElement('button');b.className='star';b.innerHTML=`<i style="animation-delay:-${i}s"><img src="${k}.jpg" alt="" style="object-position:${pos}"></i>${t.replace('...','')}`;
+ b.onclick=()=>{seen.add(i);b.classList.add('seen');$('title').textContent=t;paras($('msg'),m,.9);show('page');form(k)};$('map').append(b)});
+$('back').onclick=()=>{show('stars');if(seen.size==S.length)finale()};
+let mode='sky',P=[],trail=false;
+function finale(){$('done').hidden=false;const st=[...document.querySelectorAll('.star')];st.forEach(b=>b.disabled=true);
+ setTimeout(()=>{$('done').scrollIntoView({block:'end'});trail=true;for(const b of st){const r=b.getBoundingClientRect();b.style.transform=`translate(${innerWidth/2-r.x-r.width/2}px,${innerHeight/2-r.y-r.height/2}px) scale(.15)`;b.style.opacity=.2}},3000);
+ setTimeout(()=>{trail=false;show('heart');mode='heart';const k=Math.min(innerWidth,innerHeight*.8)/42;
+  P=Array.from({length:1100},(_,i)=>{const a=Math.random()*6.283,f=i%3?1:Math.sqrt(Math.random());return{x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2+16*Math.sin(a)**3*k*f,ty:innerHeight*.4-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*k*f,s:.015+Math.random()*.03}})},5800);
+ setTimeout(()=>$('heartui').hidden=false,9000)}
+$('read').onclick=()=>{mode='sky';$('heartui').hidden=true;show('letter');paras($('text'),LETTER,1.5)};
+$('text').onclick=()=>$('text').querySelectorAll('p').forEach(p=>p.style.animation='none');
+$('end').onclick=()=>{show('last');const img=new Image;img.onerror=()=>show('letter');img.onload=()=>{const c=$('face'),n=90,cell=8,rows=Math.round(n*img.height/img.width);c.width=n*cell;c.height=rows*cell;const x=c.getContext('2d');x.drawImage(img,0,0,n,rows);const d=x.getImageData(0,0,n,rows).data,Q=[];
+ for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const q=(j*n+i)*4;if(d[q+3]>128)Q.push([Math.random()*c.width,Math.random()*c.height,i*cell,j*cell,`rgb(${d[q]+20},${d[q+1]+20},${d[q+2]+20})`,'loveyou♥'[(i+j)%8]])}
+ x.font='bold 11px monospace';(function f(){x.clearRect(0,0,c.width,c.height);for(const p of Q){p[0]+=(p[2]-p[0])*.035;p[1]+=(p[3]-p[1])*.035;x.fillStyle=p[4];x.fillText(p[5],p[0],p[1]+cell)}if(!$('last').hidden)requestAnimationFrame(f)})()};img.src='cutout.png'};
+/* photo forms from letters behind the message */
+let run=0;
+function form(k){const my=++run,c=$('bg'),x=c.getContext('2d'),img=new Image;x.clearRect(0,0,c.width,c.height);
+ img.onload=()=>{const W=c.width=innerWidth,H=c.height=innerHeight,f=Math.min(W/img.width,H/img.height),w=img.width*f,h=img.height*f,X=(W-w)/2,Y=(H-h)/2,n=90,cell=w/n,rows=Math.ceil(h/cell),s=document.createElement('canvas');s.width=n;s.height=rows;const q=s.getContext('2d');q.drawImage(img,0,0,n,rows);const d=q.getImageData(0,0,n,rows).data,Q=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const o=(j*n+i)*4;Q.push([Math.random()*W,Math.random()*H,X+i*cell,Y+j*cell,`rgb(${d[o]},${d[o+1]},${d[o+2]})`,'loveyou♥'[(i+j)%8]])}
+  const t0=performance.now();(function f(now){if(my!=run||c.hidden)return;const t=Math.max(0,now-t0)/1000,a=Math.min(1,Math.max(0,(t-2.6)/1.4)),dim=Math.min(.68,Math.max(0,t-4.6)/2);x.clearRect(0,0,W,H);
+   if(a<1){x.font=`bold ${cell*1.4}px monospace`;x.textBaseline='top';x.globalAlpha=1-a;for(const p of Q){p[0]+=(p[2]-p[0])*.06;p[1]+=(p[3]-p[1])*.06;x.fillStyle=p[4];x.fillText(p[5],p[0],p[1])}}
+   x.globalAlpha=a*(1-dim);x.drawImage(img,X,Y,w,h);x.globalAlpha=1;requestAnimationFrame(f)})(t0)};img.src=k+'.jpg'}
+/* sky */
+const c=$('sky'),g=c.getContext('2d');let W,H,T=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.7+.4,Math.random()*6]);
+(function draw(t=0){g.clearRect(0,0,W,H);g.fillStyle='#f6dfa6';
+ for(const s of stars){g.globalAlpha=.25+.35*Math.sin(t/900+s[3]);g.fillRect(s[0]*W,((s[1]*H-t*.004*s[2])%H+H)%H,s[2],s[2])}
+ if(trail)for(const b of document.querySelectorAll('.star i')){const r=b.getBoundingClientRect();T.push([r.x+r.width/2,r.y+r.height/2,1])}
+ T=T.filter(p=>(p[2]-=.014)>0);for(const p of T){g.globalAlpha=p[2];g.fillRect(p[0]+Math.random()*8-4,p[1]+Math.random()*8-4,3,3)}
+ if(mode=='heart')for(const p of P){p.x+=(p.tx-p.x)*p.s;p.y+=(p.ty-p.y)*p.s;g.globalAlpha=.55+.45*Math.sin(t/400+p.tx);g.fillRect(p.x,p.y,2.4,2.4)}
+ if(!$('letter').hidden){g.font='20px serif';g.fillStyle='#ff8fa8';for(let i=0;i<18;i++){g.globalAlpha=.55;g.fillText('♥',(i*137)%W+Math.sin(t/900+i)*20,H-((t*(.02+i%4*.008)+i*90)%(H+40)))}}
+ g.globalAlpha=1;requestAnimationFrame(draw)})();
+/* calm music */
+let A,out;
+$('enter').onclick=()=>{show('stars');$('mute').hidden=false;if(A)return;A=new(window.AudioContext||window.webkitAudioContext);out=A.createGain();out.connect(A.destination);
+ let next=A.currentTime+.1,n=0;const C=[[174.6,220,261.6,329.6],[164.8,196,246.9,293.7],[146.8,174.6,220,261.6],[130.8,164.8,196,246.9]];
+ const tone=(f,at,len,v)=>{const o=A.createOscillator(),G=A.createGain();o.frequency.value=f;G.gain.setValueAtTime(0,at);G.gain.linearRampToValueAtTime(v,at+.06);G.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(G);G.connect(out);o.start(at);o.stop(at+len)};
+ const plan=()=>{while(next<A.currentTime+6){const h=C[Math.floor(n/8)%4];if(n%8==0)h.forEach(f=>tone(f,next,6,.025));tone(h[[0,1,2,3,2,1,3,2][n%8]]*2,next,2.6,.05);next+=.7;n++}};plan();setInterval(plan,500)};
+let off=false;$('mute').onclick=()=>{off=!off;out.gain.value=off?0:1;$('mute').textContent=off?'🔇':'🔊'};
+</script></body></html>
